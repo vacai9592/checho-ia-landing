@@ -1,0 +1,61 @@
+---
+// Malla de triángulos "low-poly" generada en build (cero JS en el navegador).
+// Semilla fija: el dibujo siempre sale igual.
+const columnas = 9;
+const filas = 7;
+const ancho = 1200;
+const alto = 900;
+
+let semilla = 7;
+const azar = () => {
+  semilla = (semilla * 16807) % 2147483647;
+  return (semilla - 1) / 2147483646;
+};
+
+const puntos: [number, number][][] = [];
+for (let f = 0; f <= filas; f++) {
+  const fila: [number, number][] = [];
+  for (let c = 0; c <= columnas; c++) {
+    const borde = f === 0 || c === 0 || f === filas || c === columnas;
+    const x = (c / columnas) * ancho + (borde ? 0 : (azar() - 0.5) * (ancho / columnas) * 0.7);
+    const y = (f / filas) * alto + (borde ? 0 : (azar() - 0.5) * (alto / filas) * 0.7);
+    fila.push([Math.round(x), Math.round(y)]);
+  }
+  puntos.push(fila);
+}
+
+type Tri = { d: string; color: string; opacidad: number };
+const triangulos: Tri[] = [];
+for (let f = 0; f < filas; f++) {
+  for (let c = 0; c < columnas; c++) {
+    const a = puntos[f][c];
+    const b = puntos[f][c + 1];
+    const d = puntos[f + 1][c];
+    const e = puntos[f + 1][c + 1];
+    const grupos = (f + c) % 2 === 0 ? [[a, b, e], [a, e, d]] : [[a, b, d], [b, e, d]];
+    for (const t of grupos) {
+      // Más presencia arriba a la derecha (como la luz del avatar).
+      const cx = (t[0][0] + t[1][0] + t[2][0]) / 3 / ancho;
+      const cy = (t[0][1] + t[1][1] + t[2][1]) / 3 / alto;
+      const peso = Math.max(0, 1 - Math.hypot(cx - 0.85, cy - 0.2) * 1.2);
+      triangulos.push({
+        d: `M${t[0].join(',')}L${t[1].join(',')}L${t[2].join(',')}Z`,
+        color: azar() > 0.72 ? '#22d3ee' : '#a855f7',
+        opacidad: Number((0.015 + azar() * 0.07 * (0.3 + peso)).toFixed(3)),
+      });
+    }
+  }
+}
+---
+
+<svg
+  class="pointer-events-none absolute inset-0 h-full w-full"
+  viewBox={`0 0 ${ancho} ${alto}`}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g stroke="#a855f7" stroke-opacity="0.09" stroke-width="1">
+    {triangulos.map((t) => <path d={t.d} fill={t.color} fill-opacity={t.opacidad} />)}
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+---
+import Icono from './Icono.astro';
+import { navegacion } from '../config/contenido';
+import { urlWhatsapp } from '../config/enlaces';
+---
+
+<a
+  href={urlWhatsapp()}
+  target="_blank"
+  rel="noopener"
+  aria-label={navegacion.botonFlotanteWhatsapp}
+  title={navegacion.botonFlotanteWhatsapp}
+  class="fixed z-50 grid size-14 place-items-center rounded-full bg-[#25d366] text-[#06281a] shadow-[0_8px_30px_-6px_rgba(37,211,102,0.6),0_0_0_4px_rgba(7,10,24,0.6)] transition-transform hover:scale-105 active:scale-95"
+  style="right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem));"
+>
+  <Icono nombre="whatsapp" class="size-7" />
+</a>

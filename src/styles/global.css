@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-fondo: #070a18;
+  --color-fondo-2: #0b1024;
+  --color-superficie: #10162f;
+  --color-borde: #232b4d;
+  --color-texto: #e6e8f2;
+  --color-suave: #a3a9c4;
+  --color-morado: #a855f7;
+  --color-morado-claro: #c084fc;
+  --color-cian: #22d3ee;
+  --color-cian-claro: #67e8f9;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: rgb(168 85 247 / 0.45); color: #fff; }
+  :focus-visible {
+    outline: 2px solid var(--color-cian);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  section[id] { scroll-margin-top: 1.5rem; }
+}
+
+@layer components {
+  .contenedor {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .contenedor { padding-inline: 2rem; }
+  }
+
+  .texto-degradado {
+    background: linear-gradient(100deg, var(--color-morado-claro) 0%, var(--color-cian-claro) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tarjeta {
+    position: relative;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-borde);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01)),
+      var(--color-superficie);
+  }
+
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .boton:active { transform: scale(0.98); }
+
+  .boton-primario {
+    color: #0a0613;
+    background: linear-gradient(100deg, #b46cf8 0%, #7dd3fc 100%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08) inset, 0 10px 30px -8px rgb(168 85 247 / 0.6);
+  }
+  .boton-primario:hover { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15) inset, 0 12px 38px -6px rgb(34 211 238 / 0.55); }
+
+  .boton-secundario {
+    color: var(--color-texto);
+    border: 1px solid var(--color-borde);
+    background: rgb(255 255 255 / 0.03);
+  }
+  .boton-secundario:hover { border-color: rgb(168 85 247 / 0.7); background: rgb(168 85 247 / 0.08); }
+
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-cian-claro);
+  }
+  .etiqueta::before {
+    content: '';
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-morado), var(--color-cian));
+  }
+
+  .icono-caja {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    border-radius: 0.9rem;
+    color: var(--color-cian-claro);
+    background: linear-gradient(135deg, rgb(168 85 247 / 0.22), rgb(34 211 238 / 0.12));
+    border: 1px solid rgb(168 85 247 / 0.35);
+  }
+}
+
+/* Aparición suave al hacer scroll (solo si hay JS; sin JS todo se ve normal). */
+.js .revelar {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--retraso, 0ms);
+}
+.js .revelar.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .revelar { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}

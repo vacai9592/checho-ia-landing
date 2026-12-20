@@ -1,0 +1,23 @@
+---
+import { marca, footer } from '../config/contenido';
+import { instagram } from '../config/enlaces';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="border-t border-borde/70 pb-28 pt-10 sm:pb-12">
+  <div class="contenedor flex flex-col items-center gap-3 text-center text-sm text-suave sm:flex-row sm:justify-between sm:text-left">
+    <p>
+      © <span data-anio>{anio}</span> {marca.nombreCompleto}. {footer.derechos}
+    </p>
+    <p>
+      {footer.hecho}{" "}
+      <a href={instagram} target="_blank" rel="noopener" class="font-semibold text-morado-claro hover:text-cian-claro">{marca.instagram}</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  // Año siempre actualizado aunque la página se haya generado hace tiempo.
+  document.querySelectorAll('[data-anio]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+</script>

@@ -1,0 +1,67 @@
+---
+import { Picture } from 'astro:assets';
+import avatar from '../assets/avatar.png';
+import FondoLowPoly from './FondoLowPoly.astro';
+import Icono from './Icono.astro';
+import { hero, marca } from '../config/contenido';
+import { urlAgendar } from '../config/enlaces';
+
+const agendar = urlAgendar();
+---
+
+<header class="relative isolate overflow-hidden">
+  <div class="absolute inset-0 -z-10">
+    <FondoLowPoly />
+    <div class="absolute -top-40 right-[-10%] size-[34rem] rounded-full bg-morado/25 blur-[120px]"></div>
+    <div class="absolute bottom-[-12rem] left-[-15%] size-[28rem] rounded-full bg-cian/10 blur-[120px]"></div>
+    <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-fondo"></div>
+  </div>
+
+  <div class="contenedor flex items-center justify-between pt-[max(1.25rem,env(safe-area-inset-top))]">
+    <a href="#inicio" class="font-display text-lg font-bold tracking-tight text-white">
+      {marca.nombre}<span class="text-morado-claro"> | </span><span class="text-suave font-medium">{marca.lema}</span>
+    </a>
+  </div>
+
+  <div
+    id="inicio"
+    class="contenedor grid items-center gap-10 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-24 lg:pt-16"
+  >
+    <div class="revelar">
+      <p class="etiqueta">{hero.etiqueta}</p>
+      <h1 class="mt-4 text-[2.15rem] font-bold leading-[1.1] text-white sm:text-5xl lg:text-[3.6rem]">
+        {hero.titulo}
+        <span class="mt-2 block texto-degradado">{hero.tituloResaltado}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-suave">{hero.subtitulo}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={agendar.href} target="_blank" rel="noopener" class="boton boton-primario w-full sm:w-auto">
+          <Icono nombre="calendario" class="size-5" />
+          {hero.botonPrincipal}
+        </a>
+        <a href="#que-hago" class="boton boton-secundario w-full sm:w-auto">
+          {hero.botonSecundario}
+          <Icono nombre="flecha" class="size-5" />
+        </a>
+      </div>
+      <p class="mt-4 text-sm text-suave">{hero.notaBajoBotones}</p>
+    </div>
+
+    <div class="revelar relative mx-auto w-full max-w-[19rem] sm:max-w-sm lg:max-w-none" style="--retraso:120ms">
+      <div class="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-br from-morado/40 via-morado/10 to-cian/20 blur-2xl"></div>
+      <div class="overflow-hidden rounded-[2rem] border border-morado/30 shadow-[0_0_60px_-15px_rgba(168,85,247,0.6)]">
+        <Picture
+          src={avatar}
+          alt={hero.avatarAlt}
+          widths={[300, 460, 640, 928]}
+          sizes="(min-width: 1024px) 420px, (min-width: 640px) 384px, 304px"
+          formats={['avif', 'webp']}
+          fallbackFormat="jpg"
+          loading="eager"
+          fetchpriority="high"
+          class="block h-auto w-full"
+        />
+      </div>
+    </div>
+  </div>
+</header>
