@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: cambia el dominio cuando tengas el definitivo (debe coincidir con sitioUrl en src/config/enlaces.ts)
-Sitemap: https://tu-dominio.vercel.app/sitemap-index.xml
+Sitemap: https://aprendeconchecho.com/sitemap-index.xml

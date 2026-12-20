@@ -65,7 +65,7 @@ export const video: {
 };
 
 /** Dominio donde quedará publicada la página (sin "/" al final). Se usa para SEO y Open Graph. */
-export const sitioUrl = 'https://tu-dominio.vercel.app'; // TODO: cambia por tu dominio real (el que te dé Vercel o el tuyo propio)
+export const sitioUrl = 'https://aprendeconchecho.com';
 
 /* ------------------------------------------------------------------
  * Funciones que arman las URLs finales. No necesitas editarlas.
