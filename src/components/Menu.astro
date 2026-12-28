@@ -1,0 +1,59 @@
+---
+import Icono from './Icono.astro';
+import { marca, navegacion } from '../config/contenido';
+
+const externo = (href: string) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+---
+
+<a
+  href="#contenido"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-fondo"
+>
+  {navegacion.saltarAlContenido}
+</a>
+<header class="sticky top-0 z-40 border-b border-borde/60 bg-fondo/95 pt-[env(safe-area-inset-top)]">
+  <div class="contenedor flex min-h-16 items-center justify-between gap-6">
+    <a href="/" class="font-display text-lg font-bold tracking-tight text-white">
+      {marca.nombre}<span class="text-morado-claro"> | </span><span class="font-medium text-suave">{marca.lema}</span>
+    </a>
+
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-7 text-[0.95rem] font-medium">
+        {navegacion.menu.map((m) => (
+          <li><a href={m.href} {...externo(m.href)} class="py-2 text-suave transition-colors hover:text-cian-claro">{m.texto}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="menu-movil lg:hidden">
+      <summary
+        aria-label={navegacion.etiquetaMenu}
+        class="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-borde text-texto [&::-webkit-details-marker]:hidden"
+      >
+        <Icono nombre="menu" class="size-5" />
+      </summary>
+      <nav aria-label="Principal" class="absolute inset-x-0 top-full border-b border-borde bg-fondo-2 shadow-2xl">
+        <ul class="contenedor divide-y divide-borde/60 py-2">
+          {navegacion.menu.map((m) => (
+            <li><a href={m.href} {...externo(m.href)} class="block py-4 text-lg font-medium text-texto">{m.texto}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // El menú móvil se cierra al elegir un enlace, tocar fuera o presionar Escape.
+  const menu = document.querySelector<HTMLDetailsElement>('.menu-movil');
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (menu?.open && (!menu.contains(t) || t.closest('a'))) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

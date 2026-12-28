@@ -2,9 +2,8 @@
 import EncabezadoSeccion from './EncabezadoSeccion.astro';
 import { resenas } from '../config/contenido';
 
-// Si hay reseñas reales se muestran esas (sin etiqueta). Si no, los ejemplos con etiqueta "Ejemplo".
-const sonEjemplos = resenas.reales.length === 0;
-const lista = sonEjemplos ? resenas.ejemplos : resenas.reales;
+// Sin reseñas reales la sección no se muestra (ver src/config/contenido.ts).
+const lista = resenas.reales;
 const iniciales = (nombre: string) => {
   const partes = nombre.split(/\s+/).filter(Boolean);
   if (partes.length === 0) return '';
@@ -14,27 +13,22 @@ const iniciales = (nombre: string) => {
 };
 ---
 
+{lista.length > 0 && (
 <section id="resenas" aria-labelledby="titulo-resenas" class="py-12 sm:py-20">
   <div class="contenedor">
     <EncabezadoSeccion
       id="titulo-resenas"
       etiqueta={resenas.etiqueta}
       titulo={resenas.titulo}
-      intro={sonEjemplos ? resenas.introSinResenas : resenas.intro}
+      intro={resenas.intro}
     />
     <ul class="mt-10 grid gap-4 md:grid-cols-3">
       {
         lista.map((r, i) => (
           <li
-            class:list={['revelar tarjeta flex flex-col p-6', sonEjemplos && 'border-dashed opacity-90']}
+            class="revelar tarjeta flex flex-col p-6"
             style={`--retraso:${i * 90}ms`}
-            data-ejemplo={sonEjemplos ? 'true' : undefined}
           >
-            {sonEjemplos && (
-              <span class="mb-4 self-start rounded-full border border-cian/50 bg-cian/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-cian-claro">
-                {resenas.etiquetaEjemplo}
-              </span>
-            )}
             <blockquote class="flex-1 text-lg leading-relaxed text-texto">
               <p>“{r.texto}”</p>
             </blockquote>
@@ -53,3 +47,4 @@ const iniciales = (nombre: string) => {
     </ul>
   </div>
 </section>
+)}

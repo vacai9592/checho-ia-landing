@@ -3,13 +3,21 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '../styles/global.css';
 import { seo, marca, sobreMi } from '../config/contenido';
-import { sitioUrl, instagram, facebook } from '../config/enlaces';
+import { sitioUrl, instagram } from '../config/enlaces';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  /** true = la página no aparece en Google (por ejemplo, guías en borrador). */
+  noindex?: boolean;
+  tipo?: 'website' | 'article';
+}
+const { titulo = seo.titulo, descripcion = seo.descripcion, noindex = false, tipo = 'website' } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, sitioUrl).href;
 const ogImagen = new URL('/og-image.png', sitioUrl).href;
 
-// Solo se listan perfiles que ya tienen un valor real (no el placeholder).
-const perfiles = [instagram, facebook].filter((u) => u && !u.includes('TU_PAGINA'));
+const perfiles = [instagram];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -47,23 +55,23 @@ const jsonLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <title>{seo.titulo}</title>
-    <meta name="description" content={seo.descripcion} />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content={seo.themeColor} />
     <meta name="color-scheme" content="dark" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={tipo} />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content={marca.nombreCompleto} />
-    <meta property="og:title" content={seo.titulo} />
-    <meta property="og:description" content={seo.descripcion} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImagen} />
     <meta property="og:image:width" content="1200" />
@@ -71,8 +79,8 @@ const jsonLd = {
     <meta property="og:image:alt" content={seo.ogAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={seo.titulo} />
-    <meta name="twitter:description" content={seo.descripcion} />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
     <meta name="twitter:image" content={ogImagen} />
     <meta name="twitter:image:alt" content={seo.ogAlt} />
 

@@ -41,7 +41,7 @@
     outline-offset: 3px;
     border-radius: 0.5rem;
   }
-  section[id] { scroll-margin-top: 1.5rem; }
+  section[id] { scroll-margin-top: 4.5rem; }
 }
 
 @layer components {
@@ -54,6 +54,34 @@
   @media (min-width: 640px) {
     .contenedor { padding-inline: 2rem; }
   }
+
+  /* Brillo neón del hero: solo degradados (sin imagen ni blur, para que cargue rápido). */
+  .hero-neon {
+    background:
+      radial-gradient(38rem 30rem at 88% 4%, rgb(168 85 247 / 0.42), transparent 70%),
+      radial-gradient(34rem 28rem at 4% 82%, rgb(34 211 238 / 0.24), transparent 70%),
+      radial-gradient(46rem 22rem at 50% 45%, rgb(168 85 247 / 0.12), transparent 70%);
+  }
+
+  /* Texto de las guías (viene de Markdown). */
+  .guia { font-size: 1.0625rem; line-height: 1.75; color: var(--color-texto); overflow-wrap: break-word; }
+  .guia > * + * { margin-top: 1.15rem; }
+  .guia h2 { margin-top: 2.75rem; font-size: 1.65rem; line-height: 1.2; font-weight: 700; color: #fff; }
+  .guia h3 { margin-top: 2rem; font-size: 1.25rem; font-weight: 600; color: #fff; }
+  .guia h2, .guia h3 { scroll-margin-top: 5.5rem; }
+  .guia a { color: var(--color-cian-claro); text-decoration: underline; text-underline-offset: 3px; }
+  .guia strong { color: #fff; }
+  .guia ul { list-style: disc; padding-left: 1.4rem; }
+  .guia ol { list-style: decimal; padding-left: 1.4rem; }
+  .guia li + li { margin-top: 0.5rem; }
+  .guia li::marker { color: var(--color-morado-claro); }
+  .guia blockquote { border-left: 3px solid var(--color-morado); padding: 0.25rem 0 0.25rem 1rem; color: var(--color-suave); }
+  .guia code { font-size: 0.9em; padding: 0.1rem 0.35rem; border-radius: 0.35rem; background: var(--color-superficie); }
+  .guia pre { overflow-x: auto; padding: 1rem; border-radius: 1rem; border: 1px solid var(--color-borde); white-space: pre-wrap; }
+  .guia pre code { padding: 0; background: none; }
+  .guia table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.97rem; }
+  .guia th, .guia td { min-width: 9rem; padding: 0.7rem 0.9rem; border: 1px solid var(--color-borde); text-align: left; vertical-align: top; }
+  .guia th { background: var(--color-superficie); color: #fff; font-weight: 600; }
 
   .texto-degradado {
     background: linear-gradient(100deg, var(--color-morado-claro) 0%, var(--color-cian-claro) 100%);

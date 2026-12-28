@@ -2,14 +2,13 @@
 import EncabezadoSeccion from './EncabezadoSeccion.astro';
 import Icono from './Icono.astro';
 import { vsl } from '../config/contenido';
-import { video, youtubeId, urlYoutubeEmbed, urlYoutubeMiniatura } from '../config/enlaces';
+import { video, videoActivo, urlYoutubeEmbed, urlYoutubeMiniatura } from '../config/enlaces';
 
 const vertical = video.orientacion === 'vertical';
-const idYoutube = video.tipo === 'youtube' ? youtubeId(video.url) : null;
-const hayMp4 = video.tipo === 'mp4' && video.url.trim() !== '';
-const modo: 'youtube' | 'mp4' | 'vacio' = idYoutube ? 'youtube' : hayMp4 ? 'mp4' : 'vacio';
+const activo = videoActivo(); // null = sin video: la sección no se muestra
 ---
 
+{activo && (
 <section aria-labelledby="titulo-video" class="py-12 sm:py-20">
   <div class="contenedor">
     <EncabezadoSeccion id="titulo-video" etiqueta={vsl.etiqueta} titulo={vsl.titulo} intro={vsl.descripcion} centrado />
@@ -28,16 +27,16 @@ const modo: 'youtube' | 'mp4' | 'vacio' = idYoutube ? 'youtube' : hayMp4 ? 'mp4'
         ]}
       >
         {
-          modo === 'youtube' && idYoutube && (
+          activo.tipo === 'youtube' && (
             <button
               type="button"
               class="lite-yt group absolute inset-0 block h-full w-full cursor-pointer"
-              data-src={urlYoutubeEmbed(idYoutube)}
+              data-src={urlYoutubeEmbed(activo.id)}
               data-titulo={vsl.tituloIframe}
               aria-label={vsl.botonPlay}
             >
               <img
-                src={urlYoutubeMiniatura(idYoutube)}
+                src={urlYoutubeMiniatura(activo.id)}
                 alt=""
                 loading="lazy"
                 decoding="async"
@@ -52,10 +51,10 @@ const modo: 'youtube' | 'mp4' | 'vacio' = idYoutube ? 'youtube' : hayMp4 ? 'mp4'
         }
 
         {
-          modo === 'mp4' && (
+          activo.tipo === 'mp4' && (
             <video
               class="absolute inset-0 h-full w-full bg-black object-contain"
-              src={video.url}
+              src={activo.src}
               poster={video.poster || undefined}
               controls
               playsinline
@@ -64,23 +63,11 @@ const modo: 'youtube' | 'mp4' | 'vacio' = idYoutube ? 'youtube' : hayMp4 ? 'mp4'
             />
           )
         }
-
-        {
-          modo === 'vacio' && (
-            <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
-              <div class="absolute inset-3 rounded-[1.1rem] border-2 border-dashed border-morado/40" />
-              <span class="grid size-16 place-items-center rounded-full border border-morado/50 bg-morado/15 text-morado-claro">
-                <Icono nombre="play" class="ml-1 size-7" />
-              </span>
-              <p class="font-display text-2xl font-bold text-white">{vsl.placeholderTitulo}</p>
-              <p class="max-w-xs text-sm leading-relaxed text-suave">{vsl.placeholderTexto}</p>
-            </div>
-          )
-        }
       </div>
     </div>
   </div>
 </section>
+)}
 
 <script>
   // Carga "lite" de YouTube: el iframe solo se crea cuando la persona toca el video.

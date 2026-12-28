@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Menu from '../components/Menu.astro';
 import Hero from '../components/Hero.astro';
 import Video from '../components/Video.astro';
 import Problema from '../components/Problema.astro';
@@ -11,18 +12,12 @@ import Faq from '../components/Faq.astro';
 import Contacto from '../components/Contacto.astro';
 import Footer from '../components/Footer.astro';
 import WhatsappFlotante from '../components/WhatsappFlotante.astro';
-import { navegacion } from '../config/contenido';
 ---
 
 <Base>
-  <a
-    href="#contenido"
-    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-fondo"
-  >
-    {navegacion.saltarAlContenido}
-  </a>
-  <Hero />
+  <Menu />
   <main id="contenido">
+    <Hero />
     <Video />
     <Problema />
     <QueHago />

@@ -2,12 +2,13 @@
  * CONTENIDO DE LA PÁGINA
  * ---------------------------------------------------------------
  * Todo el texto que se ve en la página está aquí. Edita con calma:
- * respeta las comillas y las comas. Lo marcado con "TODO:" es un
- * placeholder que debes reemplazar por un dato real.
+ * respeta las comillas y las comas.
  *
  * Los links (WhatsApp, correo, redes, video, Cal.com) NO van aquí:
  * están en src/config/enlaces.ts.
  */
+
+import { teleprompter } from './enlaces';
 
 export type Icono =
   | 'whatsapp'
@@ -18,7 +19,7 @@ export type Icono =
   | 'reloj'
   | 'correo'
   | 'instagram'
-  | 'facebook'
+  | 'menu'
   | 'calendario'
   | 'usuarios'
   | 'edificio'
@@ -44,6 +45,14 @@ export const seo = {
 export const navegacion = {
   saltarAlContenido: 'Saltar al contenido',
   botonFlotanteWhatsapp: 'Escríbeme por WhatsApp',
+  etiquetaMenu: 'Menú',
+  menu: [
+    { texto: 'Servicios', href: '/#servicios' },
+    { texto: 'Sobre mí', href: '/#sobre-mi' },
+    { texto: 'Recursos gratis', href: '/r/' },
+    { texto: 'Teleprompter gratis', href: teleprompter },
+    { texto: 'Contacto', href: '/#contacto' },
+  ],
 };
 
 export const hero = {
@@ -54,8 +63,6 @@ export const hero = {
     'Te enseño a usar inteligencia artificial de forma práctica y aterrizada a tu negocio: agentes de WhatsApp, automatizaciones y sistemas que te devuelven tiempo.',
   botonPrincipal: 'Agenda tu consultoría',
   botonSecundario: 'Ver cómo te ayudo',
-  avatarAlt:
-    'Retrato 3D estilo low-poly de Checho: hombre con barba, gafas tipo aviador y traje oscuro, iluminado con luz morada',
   notaBajoBotones: 'Para emprendedores y empresas de Latinoamérica.',
 };
 
@@ -65,10 +72,6 @@ export const vsl = {
   descripcion: 'En pocos minutos te explico qué hago y cómo podemos aplicarlo a tu caso.',
   botonPlay: 'Reproducir video',
   tituloIframe: 'Video de presentación de Checho',
-  // Lo que se ve mientras no hay video configurado:
-  placeholderTitulo: 'Aquí va tu video',
-  placeholderTexto:
-    'Abre src/config/enlaces.ts, busca "video" y pega tu link de YouTube (o la ruta de tu .mp4). Cambia "tipo" a "youtube" o "mp4" y elige la orientación.',
 };
 
 export const problema = {
@@ -135,14 +138,14 @@ export const servicios = {
     icono: 'usuarios' as Icono,
     titulo: 'Consultoría 1:1',
     destacado: 'Empieza aquí', // puedes dejarlo vacío ('') para quitar la etiqueta
-    precio: '$XX USD', // TODO: pon tu precio real por hora
+    precio: '$25 USD',
     unidadPrecio: '/ hora',
     descripcion: 'Una sesión en vivo, solo tú y yo, enfocada en tu negocio.',
     incluye: [
-      'Diagnóstico de tu negocio y tus procesos',
-      'Ideas concretas de IA y automatización para tu caso',
-      'Recomendación de herramientas según tu presupuesto',
-      'Plan de siguientes pasos al terminar la sesión',
+      'Diagnóstico de tu negocio',
+      'Ideas de IA aplicables a tu caso',
+      'Herramientas según tu presupuesto',
+      'Plan de próximos pasos',
     ],
     boton: 'Agenda tu consultoría',
   },
@@ -150,13 +153,8 @@ export const servicios = {
     icono: 'calendario' as Icono,
     titulo: 'Workshop en vivo',
     descripcion: 'Sesiones grupales para aprender haciendo, con casos reales y preguntas en vivo.',
-    etiquetaTema: 'Próximo tema',
-    tema: 'Por anunciar', // TODO: pon el tema del próximo workshop
-    etiquetaFecha: 'Fecha',
-    fecha: 'Próximamente', // TODO: pon la fecha del próximo workshop
-    etiquetaPrecio: 'Inversión',
-    precio: 'Por anunciar', // TODO: pon el precio del workshop (o "Gratis")
-    boton: 'Quiero mi cupo',
+    aviso: 'Próximo workshop muy pronto',
+    boton: 'Únete a la lista de espera',
   },
   empresas: {
     icono: 'edificio' as Icono,
@@ -199,15 +197,13 @@ export const sobreMi = {
 /**
  * RESEÑAS
  * ---------------------------------------------------------------
- * `reales` empieza VACÍO a propósito. Mientras esté vacío, la página
- * muestra las tarjetas de `ejemplos` con la etiqueta "Ejemplo".
- * Cuando tengas reseñas reales (con permiso del cliente), agrégalas así:
+ * Mientras `reales` esté vacío, la sección NO se muestra.
+ * Cuando tengas reseñas reales (con permiso del cliente), agrégalas así
+ * y la sección aparece sola:
  *
  *   reales: [
  *     { nombre: 'Nombre Apellido', negocio: 'Nombre del negocio', texto: 'Lo que dijo tu cliente.' },
  *   ],
- *
- * y los ejemplos desaparecen solos.
  */
 export type Resena = { nombre: string; negocio: string; texto: string };
 
@@ -215,34 +211,12 @@ export const resenas: {
   etiqueta: string;
   titulo: string;
   intro: string;
-  introSinResenas: string;
-  etiquetaEjemplo: string;
   reales: Resena[];
-  ejemplos: Resena[];
 } = {
   etiqueta: 'Reseñas',
   titulo: 'Lo que dicen quienes ya trabajaron conmigo',
   intro: 'Opiniones de clientes reales sobre su experiencia.',
-  introSinResenas: 'Espacio reservado para reseñas reales. Las tarjetas de abajo son ejemplos.',
-  etiquetaEjemplo: 'Ejemplo',
-  reales: [], // TODO: agrega aquí las reseñas reales de tus clientes
-  ejemplos: [
-    {
-      nombre: 'Nombre del cliente',
-      negocio: 'Nombre del negocio',
-      texto: 'Aquí va la reseña real de tu cliente. Este texto es de relleno.',
-    },
-    {
-      nombre: 'Nombre del cliente',
-      negocio: 'Nombre del negocio',
-      texto: 'Aquí va la reseña real de tu cliente. Este texto es de relleno.',
-    },
-    {
-      nombre: 'Nombre del cliente',
-      negocio: 'Nombre del negocio',
-      texto: 'Aquí va la reseña real de tu cliente. Este texto es de relleno.',
-    },
-  ],
+  reales: [],
 };
 
 export const faq = {
@@ -285,11 +259,29 @@ export const contacto = {
     whatsapp: 'WhatsApp',
     email: 'Correo',
     instagram: 'Instagram',
-    facebook: 'Facebook',
   },
 };
 
 export const footer = {
   derechos: 'Todos los derechos reservados.',
+  recursos: 'Recursos gratis',
+  teleprompter: 'Teleprompter gratis',
   hecho: 'IA práctica para negocios reales.',
+};
+
+export const recursos = {
+  etiqueta: 'Recursos gratis',
+  titulo: 'Guías gratis de IA para tu negocio',
+  intro: 'Paso a paso, en lenguaje sencillo y con herramientas que puedes probar hoy.',
+  seoTitulo: 'Recursos gratis: guías de IA para tu negocio | Checho',
+  seoDescripcion:
+    'Guías gratis de inteligencia artificial para emprendedores de Latinoamérica: paso a paso, en lenguaje sencillo y sin humo.',
+  leer: 'Leer la guía',
+  volver: 'Todas las guías',
+  revisado: 'Revisado el',
+  borrador: 'BORRADOR',
+  avisoBorrador: 'Esta guía es un BORRADOR: todavía la estoy completando y revisando.',
+  vacio: 'Muy pronto publico la primera guía.',
+  listaTitulo: '¿Quieres más guías como esta?',
+  listaBoton: 'Únete a la lista',
 };

@@ -1,6 +1,6 @@
 ---
 import { marca, footer } from '../config/contenido';
-import { instagram } from '../config/enlaces';
+import { instagram, teleprompter } from '../config/enlaces';
 
 const anio = new Date().getFullYear();
 ---
@@ -9,6 +9,11 @@ const anio = new Date().getFullYear();
   <div class="contenedor flex flex-col items-center gap-3 text-center text-sm text-suave sm:flex-row sm:justify-between sm:text-left">
     <p>
       © <span data-anio>{anio}</span> {marca.nombreCompleto}. {footer.derechos}
+    </p>
+    <p>
+      <a href="/r/" class="inline-block py-1 font-semibold text-morado-claro hover:text-cian-claro">{footer.recursos}</a>
+      <span aria-hidden="true"> · </span>
+      <a href={teleprompter} target="_blank" rel="noopener" class="inline-block py-1 font-semibold text-morado-claro hover:text-cian-claro">{footer.teleprompter}</a>
     </p>
     <p>
       {footer.hecho}{" "}

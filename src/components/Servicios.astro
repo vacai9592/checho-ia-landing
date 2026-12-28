@@ -2,10 +2,11 @@
 import EncabezadoSeccion from './EncabezadoSeccion.astro';
 import Icono from './Icono.astro';
 import { servicios } from '../config/contenido';
-import { urlAgendar, urlWhatsapp, whatsappMensajeEmpresas, whatsappMensajeWorkshop } from '../config/enlaces';
+import { urlAgendar, urlLista, urlWhatsapp, whatsappMensajeEmpresas, whatsappMensajeWorkshop } from '../config/enlaces';
 
 const { consultoria, workshop, empresas } = servicios;
 const agendar = urlAgendar();
+const lista = urlLista(whatsappMensajeWorkshop);
 ---
 
 <section id="servicios" aria-labelledby="titulo-servicios" class="py-12 sm:py-20">
@@ -57,28 +58,17 @@ const agendar = urlAgendar();
         <span class="icono-caja"><Icono nombre={workshop.icono} /></span>
         <h3 class="mt-5 text-2xl font-bold text-white">{workshop.titulo}</h3>
         <p class="mt-2 leading-relaxed text-suave">{workshop.descripcion}</p>
-        <dl class="mt-6 divide-y divide-borde rounded-2xl border border-borde bg-fondo/40">
-          <div class="flex items-center justify-between gap-4 px-4 py-3">
-            <dt class="text-sm text-suave">{workshop.etiquetaTema}</dt>
-            <dd class="text-right font-semibold text-white">{workshop.tema}</dd>
-          </div>
-          <div class="flex items-center justify-between gap-4 px-4 py-3">
-            <dt class="text-sm text-suave">{workshop.etiquetaFecha}</dt>
-            <dd class="text-right font-semibold text-white">{workshop.fecha}</dd>
-          </div>
-          <div class="flex items-center justify-between gap-4 px-4 py-3">
-            <dt class="text-sm text-suave">{workshop.etiquetaPrecio}</dt>
-            <dd class="text-right font-semibold text-white">{workshop.precio}</dd>
-          </div>
-        </dl>
+        <p class="mt-6 rounded-2xl border border-cian/40 bg-cian/10 px-4 py-4 text-center font-display text-lg font-semibold text-cian-claro">
+          {workshop.aviso}
+        </p>
         <div class="mt-auto pt-8">
           <a
-            href={urlWhatsapp(whatsappMensajeWorkshop)}
+            href={lista.href}
             target="_blank"
             rel="noopener"
             class="boton boton-secundario w-full"
           >
-            <Icono nombre="whatsapp" class="size-5" />
+            <Icono nombre={lista.esWhatsapp ? 'whatsapp' : 'calendario'} class="size-5" />
             {workshop.boton}
           </a>
         </div>
