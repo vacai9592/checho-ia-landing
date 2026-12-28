@@ -37,7 +37,7 @@ export const marca = {
 export const seo = {
   titulo: 'Checho | IA Sin Presupuesto — IA práctica para tu negocio',
   descripcion:
-    'Consultorías 1:1 y workshops en vivo para emprendedores y empresas de Latinoamérica: agentes de WhatsApp, automatizaciones y sistemas a la medida. IA práctica, sin humo.',
+    'Consultorías 1:1 y workshops en vivo para emprendedores y empresas de Latinoamérica: agentes de WhatsApp, automatizaciones y auditoría de tu ERP o CRM. IA práctica, sin humo.',
   ogAlt: 'Checho | IA Sin Presupuesto — retrato 3D low-poly con luz morada',
   themeColor: '#070a18',
 };
@@ -60,7 +60,7 @@ export const hero = {
   titulo: 'La IA no te va a volver millonario.',
   tituloResaltado: 'Pero sí puede hacer el trabajo de 3 personas en tu negocio.',
   subtitulo:
-    'Te enseño a usar inteligencia artificial de forma práctica y aterrizada a tu negocio: agentes de WhatsApp, automatizaciones y sistemas que te devuelven tiempo.',
+    'Te enseño a usar inteligencia artificial de forma práctica y aterrizada a tu negocio: agentes de WhatsApp, automatizaciones y mejores decisiones sobre las herramientas que ya usas.',
   botonPrincipal: 'Agenda tu consultoría',
   botonSecundario: 'Ver cómo te ayudo',
   notaBajoBotones: 'Para emprendedores y empresas de Latinoamérica.',
@@ -124,8 +124,9 @@ export const queHago = {
     },
     {
       icono: 'engranaje' as Icono,
-      titulo: 'Sistemas a la medida',
-      texto: 'ERP, CRM y herramientas internas hechas para cómo trabajas tú, no al revés.',
+      titulo: 'Auditoría de ERP y CRM',
+      texto:
+        'No los vendo ni los desarrollo. Te ayudo a entender cómo funciona el tuyo, evaluar a tu proveedor y ver qué se puede mejorar o integrar.',
     },
   ],
 };
@@ -160,9 +161,11 @@ export const servicios = {
     icono: 'edificio' as Icono,
     titulo: 'Para empresas',
     descripcion:
-      'Proyectos a la medida: agentes de WhatsApp, automatizaciones, sistemas internos y capacitación para tu equipo.',
+      'Agentes de WhatsApp, automatizaciones, capacitación para tu equipo y auditoría de tu ERP o CRM.',
     incluye: [
       'Levantamiento de procesos',
+      'Auditoría de tu ERP o CRM y evaluación del proveedor',
+      'Revisión de seguridad, trazabilidad e integraciones (API y MCP)',
       'Propuesta según el alcance',
       'Capacitación para tu equipo',
     ],
@@ -174,7 +177,7 @@ export const sobreMi = {
   etiqueta: 'Sobre mí',
   titulo: 'Hola, soy Checho',
   parrafos: [
-    'Tengo 22 años. Desarrollo agentes de IA, automatizaciones y sistemas (ERP, CRM y agentes de WhatsApp), y también soy animador.',
+    'Tengo 22 años. Desarrollo agentes de IA y automatizaciones, ayudo a negocios a entender y evaluar su ERP o CRM, y también soy animador.',
     'Antes de programar estuve en ventas, marketing digital y community management. Por eso no te voy a hablar en código: te hablo de clientes, de tiempo y de plata.',
     'Hoy le enseño a emprendedores y empresas de Latinoamérica a usar la IA de forma práctica. Sin humo y sin promesas de volverte millonario.',
   ],
@@ -185,7 +188,7 @@ export const sobreMi = {
     'Marketing digital',
     'Community manager',
     'Animación audiovisual',
-    'Desarrollo de agentes y sistemas de IA',
+    'Desarrollo de agentes de IA y automatizaciones',
   ],
   tituloEstudios: 'Estudios',
   estudios: [
@@ -232,6 +235,11 @@ export const faq = {
       pregunta: '¿Cuánto cuesta?',
       respuesta:
         'La consultoría 1:1 se cobra por hora (el valor está en la sección de servicios). Los proyectos para empresas se cotizan según el alcance, después de entender qué necesitas.',
+    },
+    {
+      pregunta: '¿Vendes o desarrollas ERP o CRM?',
+      respuesta:
+        'No. Te ayudo a entender el que ya tienes o el que estás pensando contratar. Reviso qué ofrece tu proveedor en seguridad, trazabilidad (quién hizo qué y cuándo), validaciones, automatizaciones e integraciones, incluido MCP, que es una forma de conectar el sistema con asistentes de IA. Al final te digo qué encontré y qué te sugiero mejorar.',
     },
     {
       pregunta: '¿Trabajas con negocios fuera de Colombia?',
