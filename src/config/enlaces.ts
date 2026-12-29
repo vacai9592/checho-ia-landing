@@ -32,7 +32,7 @@ export const whatsappMensajeGuias =
 export const TALLY_URL: string = '';
 
 /** Correo de contacto. */
-export const email = 'contactodechecho01@gmail.com';
+export const email = 'hola@aprendeconchecho.com';
 
 /** Asunto que se precarga al abrir el correo. */
 export const emailAsunto = 'Quiero hablar sobre IA para mi negocio';
