@@ -7,7 +7,7 @@
  */
 
 /** Número de WhatsApp con indicativo de país, sin "+", espacios ni guiones. Ej.: 573001234567 */
-export const whatsappNumero = '573002580429';
+export const whatsappNumero = '573214479527';
 
 /** Mensaje que aparece escrito al abrir el chat (botones generales y "Agenda tu consultoría"). */
 export const whatsappMensaje =
